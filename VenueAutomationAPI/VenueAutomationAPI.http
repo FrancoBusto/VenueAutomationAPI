@@ -1,0 +1,6 @@
+@VenueAutomationAPI_HostAddress = http://localhost:5281
+
+GET {{VenueAutomationAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
