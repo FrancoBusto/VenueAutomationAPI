@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using VenueAutomationAPI.BackgroundServices;
 using VenueAutomationAPI.Data;
+using VenueAutomationAPI.DataSources;
 using VenueAutomationAPI.Mappings;
 using VenueAutomationAPI.Services;
 
@@ -20,7 +22,12 @@ builder.Services.AddAutoMapper(cfg =>
     cfg.AddMaps(typeof(VenueProfile).Assembly);
 });
 
+builder.Services.AddHostedService<VenueSyncBackgroundService>();
+
 builder.Services.AddScoped<IVenueService, VenueService>();
+builder.Services.AddScoped<IVenueIngestionService, VenueIngestionService>();
+builder.Services.AddScoped<MockVenueSource>();
+builder.Services.AddScoped<IVenueDuplicateDetector, BasicVenueDuplicateDetector>();
 
 var app = builder.Build();
 

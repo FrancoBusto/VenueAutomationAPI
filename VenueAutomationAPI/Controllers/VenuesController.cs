@@ -9,10 +9,12 @@ namespace VenueAutomationAPI.Controllers;
 public class VenuesController : ControllerBase
 {
     private readonly IVenueService _venueService;
+    private readonly IVenueIngestionService _venueIngestionService;
 
-    public VenuesController(IVenueService venueService)
+    public VenuesController(IVenueService venueService, IVenueIngestionService venueIngestionService)
     {
         _venueService = venueService;
+        _venueIngestionService = venueIngestionService;
     }
 
     [HttpGet]
@@ -53,5 +55,17 @@ public class VenuesController : ControllerBase
         await _venueService.DeleteAsync(id);
 
         return NoContent();
+    }
+
+    [HttpPost("sync")]
+    public async Task<IActionResult> Sync()
+    {
+        var processed = await _venueIngestionService.SyncAsync();
+
+        return Ok(new
+        {
+            message = "Sincronizacion completada",
+            processed
+        });
     }
 }

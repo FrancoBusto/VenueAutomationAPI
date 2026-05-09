@@ -14,7 +14,7 @@ public class Venue
     public bool IsActive { get; private set; }
     public string? Description { get; private set; }
 
-    public Venue(string name, string category, string location, string source, string? description)
+    public Venue(string name, string category, string location, string source, string? description = null)
     {
         Id = Guid.NewGuid();
         Name = name;
