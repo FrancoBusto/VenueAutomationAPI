@@ -25,7 +25,10 @@ public class VenueIngestionService : IVenueIngestionService
 
         foreach(var venue in venues)
         {
+
             var exists = await _duplicateDetector.IsDuplicateAsync(venue);
+
+            await Task.Delay(5000);
 
             if (!exists)
             {

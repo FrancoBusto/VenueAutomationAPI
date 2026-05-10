@@ -15,6 +15,8 @@ public class VenueSyncBackgroundService : BackgroundService
     {
         while (!stoppingToken.IsCancellationRequested)
         {
+            Console.WriteLine("BACKGROUND SERVICE INICIADO");
+
             using var scope = _serviceProvider.CreateScope();
 
             var ingestionService = scope.ServiceProvider.GetRequiredService<IVenueIngestionService>();
@@ -23,7 +25,7 @@ public class VenueSyncBackgroundService : BackgroundService
 
             Console.WriteLine($"Sincronizacion ejecutada. Nuevos eventos procesados: {processed}");
 
-            await Task.Delay(TimeSpan.FromSeconds(20), stoppingToken);
+            await Task.Delay(TimeSpan.FromHours(24), stoppingToken);
         }
     }
 

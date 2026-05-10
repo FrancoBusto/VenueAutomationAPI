@@ -22,12 +22,15 @@ builder.Services.AddAutoMapper(cfg =>
     cfg.AddMaps(typeof(VenueProfile).Assembly);
 });
 
-builder.Services.AddHostedService<VenueSyncBackgroundService>();
+//quitar el líneas de comentario para que funcione el proceso automatizado
+//builder.Services.AddHostedService<VenueSyncBackgroundService>();
 
 builder.Services.AddScoped<IVenueService, VenueService>();
 builder.Services.AddScoped<IVenueIngestionService, VenueIngestionService>();
 builder.Services.AddScoped<MockVenueSource>();
-builder.Services.AddScoped<IVenueDuplicateDetector, BasicVenueDuplicateDetector>();
+builder.Services.AddScoped<IVenueDuplicateDetector, AiVenueDuplicateDetector>();
+
+builder.Services.AddHttpClient<AiVenueDuplicateDetector>();
 
 var app = builder.Build();
 
